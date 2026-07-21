@@ -1,0 +1,24 @@
+{
+    "core": {
+        "name": "mtb-dsl-pse8x6",
+        "id": "d8b697cc-e3d7-5213-9ecd-8feae4af87d6",
+        "version": "1.0.0.123"
+    },
+    "configurator_support": true,
+    "opt": {
+        "documentation": [
+            {
+                "location": "docs/api_reference_manual.html",
+                "path": [
+                    "Reference Guides",
+                    "PSOC E8X6"
+                ],
+                "title": "Device Support Library API reference manual",
+                "type": "api-guide"
+            }
+        ],
+        "svd": {
+            "COMPONENT_PSE84": "pdl/svd/pse84.svd"
+        }
+    }
+}
