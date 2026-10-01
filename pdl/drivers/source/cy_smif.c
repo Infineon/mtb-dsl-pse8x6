@@ -171,7 +171,7 @@ cy_en_smif_status_t Cy_SMIF_Init(SMIF_Type *base,
             tmp_ctl |= _VAL2FLD(SMIF_CORE_CTL_SELECT_SETUP_DELAY, 1);
             tmp_ctl |= _VAL2FLD(SMIF_CORE_CTL_SELECT_HOLD_DELAY, 1);
         }
-
+  
         SMIF_CTL(base) = tmp_ctl;
     }
 
@@ -266,7 +266,7 @@ cy_en_smif_status_t Cy_SMIF_DllConfig(volatile SMIF_Type *base,
                         tmp_ctl2 |= (_VAL2FLD(SMIF_CORE_CTL2_DLL_SKIP_LSB, dll_skip_lsb_vals[pll_bounds_idx]) |
                                 SMIF_CORE_CTL2_DLL_IGNORE_LOCK_Msk |             //Recommendation from IP team
                                 _VAL2FLD(SMIF_CORE_CTL2_DLL_UNLOCK_VALUE, 5U));  //Recommendation from IP team
-
+                     
                      break;
                 }
             }
@@ -277,7 +277,7 @@ cy_en_smif_status_t Cy_SMIF_DllConfig(volatile SMIF_Type *base,
         }
     }
     else
-    {
+    {   
         /* DLL runs in open loop mode */
         tmp_ctl2 |= SMIF_CORE_CTL2_DLL_BYPASS_MODE_Msk;
         tmp_ctl2 |= _VAL2FLD(SMIF_CORE_CTL2_DLL_OPENLOOP_ENABLE, 1U);
@@ -289,10 +289,10 @@ cy_en_smif_status_t Cy_SMIF_DllConfig(volatile SMIF_Type *base,
     tmp_ctl2 |= _VAL2FLD(SMIF_CORE_CTL2_RX_CAPTURE_MODE, config->rx_capture_mode);
     tmp_ctl2 |= _VAL2FLD(SMIF_CORE_CTL2_RX_CHASE_MARGIN, 2UL); /* The default value expected to always work */
     tmp_ctl2 |= _VAL2FLD(SMIF_CORE_CTL2_TX_SDR_EXTRA_SETUP, config->tx_sdr_extra);
-
+     
     /* Write the register value that has been constructed per the configuration input. */
         SMIF_CTL2(base) = tmp_ctl2;
-
+   
 
     return CY_SMIF_SUCCESS;
 }
@@ -1977,7 +1977,7 @@ cy_en_smif_status_t Cy_SMIF_SetCryptoKeyRegion(SMIF_Type *base,
     SMIF_CRYPTO_IDX_KEY2(base, crypto_region_index) = region_config->key[2];
     SMIF_CRYPTO_IDX_KEY3(base, crypto_region_index) = region_config->key[3];
 
-
+ 
 
     SMIF_CRYPTO_IDX_ADDR(base, crypto_region_index) = (uint32_t)region_config->region_base_address;
     SMIF_CRYPTO_IDX_MASK(base, crypto_region_index) = (SMIF_DEVICE_MASK_MASK_Msk & (~(region_config->region_size) + 1UL));
@@ -2103,7 +2103,7 @@ cy_en_smif_status_t  Cy_SMIF_Encrypt(SMIF_Type *base,
     if((NULL != data) && ((address & (~CY_SMIF_CRYPTO_ADDR_MASK)) == 0UL) )
     {
         status = CY_SMIF_SUCCESS;
-
+ 
         /* Fill the output array */
         for(bufIndex = 0U; bufIndex < (size / CY_SMIF_AES128_BYTES); bufIndex++)
         {
@@ -2364,7 +2364,7 @@ cy_en_smif_status_t Cy_SMIF_CacheInvalidate(SMIF_Type *base,
     }
     return (status);
 }
-
+ 
 #if (defined (SMIF_BRIDGE_PRESENT) && (SMIF_BRIDGE_PRESENT == 1u))
 /*******************************************************************************
  * Function Name: Cy_SMIF_IsBridgeOn
@@ -2455,7 +2455,7 @@ cy_en_smif_status_t Cy_SMIF_SetRxCaptureMode(SMIF_Type *base, cy_en_smif_capture
         /* SMIFv4-v6: RX_CAPTURE_MODE is in SMIF_CORE.CTL2 */
         SMIF_CTL2(base) &= ~SMIF_CORE_CTL2_RX_CAPTURE_MODE_Msk;
         SMIF_CTL2(base) |= _VAL2FLD(SMIF_CORE_CTL2_RX_CAPTURE_MODE, (uint32_t)mode);
-
+ 
         /* For RX Capture MODE 2, DDR_PIPELINE_POS_DAT must be set to 1 */
         if (CY_SMIF_SUCCESS == Cy_SMIF_ConvertSlaveSlotToIndex(slaveId, &device_idx))
         {
@@ -3493,7 +3493,7 @@ cy_en_smif_status_t Cy_SMIF_IsCacheEnabled(SMIF_CACHE_BLOCK_Type *base, bool *ca
 }
 
  
-
+ 
 #endif /* defined (CY_IP_MXS40SRSS) || defined (CY_IP_MXS40SSRSS) || defined (CY_IP_MXS22SRSS) */
 
 #if defined(__cplusplus)

@@ -1548,7 +1548,7 @@ typedef unsigned int        vg_lite_color_t;
     /* This optional API is for enabling/disabling the path-spliting workaround for specific VG cores.
      */
     vg_lite_error_t vg_lite_split_path(vg_lite_uint32_t endis);
-
+    
     /* Using this API should set DUMP_API to 1 in VGLite\vg_lite_context.h.
      * This API can control whether function 'dump api' is enabled or disabled.
      */

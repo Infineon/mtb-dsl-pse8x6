@@ -393,7 +393,7 @@ vg_lite_error_t vg_lite_upload_path(vg_lite_path_t * path)
             vg_lite_os_free(path->path);
         path->pdata_memory_size = 0;
     }
-
+    
     path->path = buffer->memory;
     path->uploaded.handle = buffer->handle;
     path->uploaded.address = buffer->address;
@@ -552,16 +552,16 @@ vg_lite_error_t vg_lite_append_path(vg_lite_path_t *path,
                 path->pdata_memory_size = temp_path_length;
                 path->path_length = temp_path_length;
                 path->pdata_internal = 1;
-
+                
                 memset(path->path, 0, path->path_length);
             }
 
             path->path_changed = 1;
         }
     }
-
+    
     path->append_path_flag = 1;
-    data_size = get_data_size(path->format);
+    data_size = get_data_size(path->format);    
     pathf = (float *)path->path;
     path_s32 = (int32_t *)path->path;
     path_s16 = (int16_t *)path->path;
@@ -1266,7 +1266,7 @@ vg_lite_error_t vg_lite_draw(vg_lite_buffer_t *target,
             path->bounding_box[2] += add_width;
             path->bounding_box[3] += add_width;
         }
-
+        
         transform(&temp, (vg_lite_float_t)path->bounding_box[0], (vg_lite_float_t)path->bounding_box[1], matrix);
         point_min = point_max = temp;
     
@@ -1675,7 +1675,7 @@ vg_lite_error_t vg_lite_draw_pattern(vg_lite_buffer_t *target,
             path->bounding_box[2] += add_width;
             path->bounding_box[3] += add_width;
         }
-
+        
         transform(&temp, (vg_lite_float_t)path->bounding_box[0], (vg_lite_float_t)path->bounding_box[1], &matrix);
         point_min = point_max = temp;
     
@@ -2112,7 +2112,7 @@ vg_lite_error_t vg_lite_draw_linear_grad(vg_lite_buffer_t * target,
             path->bounding_box[2] += add_width;
             path->bounding_box[3] += add_width;
         }
-
+        
         transform(&temp, (vg_lite_float_t)path->bounding_box[0], (vg_lite_float_t)path->bounding_box[1], matrix);
         point_min = point_max = temp;
 
@@ -2813,7 +2813,7 @@ vg_lite_error_t vg_lite_draw_radial_grad(vg_lite_buffer_t * target,
             path->bounding_box[2] += add_width;
             path->bounding_box[3] += add_width;
         }
-
+        
         transform(&temp, (vg_lite_float_t)path->bounding_box[0], (vg_lite_float_t)path->bounding_box[1], matrix);
         point_min = point_max = temp;
 

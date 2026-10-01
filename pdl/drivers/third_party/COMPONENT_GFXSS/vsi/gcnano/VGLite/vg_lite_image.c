@@ -483,7 +483,7 @@ vg_lite_error_t vg_lite_set_color_key(vg_lite_color_key4_t colorkey)
     /* Set color key states. */
     for (i = 0; i < 4; i++)
     {
-        if(colorkey[i].enable == 1) {
+        if(colorkey[i].enable == 1) {   
             /* Set gcregVGPEColorKeyLow. Layout "E/R/G/B". */
             r = colorkey[i].low_r;
             g = colorkey[i].low_g;

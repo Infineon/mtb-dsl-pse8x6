@@ -2,7 +2,7 @@
     "core": {
         "name": "mtb-dsl-pse8x6",
         "id": "d8b697cc-e3d7-5213-9ecd-8feae4af87d6",
-        "version": "1.0.0.123"
+        "version": "1.1.0.152"
     },
     "configurator_support": true,
     "opt": {

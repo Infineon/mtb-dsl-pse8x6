@@ -247,7 +247,7 @@ typedef struct vg_lite_context {
     uint32_t                    fb_command_buffer_physical;
     uint32_t                    fb_command_buffer_size;
     uint32_t                    fb_command_offset;
-    uint32_t                    fb_command_buffer_index;
+    uint32_t                    fb_command_buffer_index;    
     uint32_t                    fb_finish_flag;
     vg_lite_cache_cmd_info     *fb_command_buffer_start;
     vg_lite_cache_cmd_info     *fb_command_buffer_end;

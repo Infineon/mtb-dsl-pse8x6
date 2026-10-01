@@ -4060,8 +4060,8 @@ vg_lite_error_t vg_lite_update_stroke(
         *(uint8_t*)path->stroke_path = VLC_OP_END;
         path->stroke_size = _commandSize_float[VLC_OP_END];
     }
-
-    if (VLM_PATH_GET_UPLOAD_BIT(*path) == 1)
+    
+    if (VLM_PATH_GET_UPLOAD_BIT(*path) == 1) 
         path->path = path_path;
 
     return error;
@@ -4900,7 +4900,7 @@ vg_lite_error_t vg_lite_init_arc_path(vg_lite_path_t* path,
     memset(&coords, 0, sizeof(vg_lite_control_coord_t));
     coords.lastX = s_context.path_lastX;
     coords.lastY = s_context.path_lastY;
-
+    
     if (path == NULL || path_data == NULL)
         return VG_LITE_INVALID_ARGUMENT;
 

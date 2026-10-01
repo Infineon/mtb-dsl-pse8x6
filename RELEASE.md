@@ -1,15 +1,17 @@
-# ModusToolbox™ PSE8x6 Device Support Library 1.0.0
+# ModusToolbox™ PSE8x6 Device Support Library 1.1.0
 ## What's Included?
 
 Refer to the [README.md](./README.md) for a complete description of the ModusToolbox™ PSE8x6 Device Support Library.
 
 ## Change log
+### v1.1.0
+* Increase ECO enable timeout from 3ms to 10ms
 ### v1.0.0
 * Initial release
 
 ## Supported Software and Tools
 
-This version of the ModusToolbox™ PSE8x6 Device Support Library 1.0.0 was validated for the compatibility with the following Software and Tools:
+This version of the ModusToolbox™ PSE8x6 Device Support Library 1.1.0 was validated for the compatibility with the following Software and Tools:
 
 | Software and Tools                                                            | Version      |
 | :---                                                                          | :----        |

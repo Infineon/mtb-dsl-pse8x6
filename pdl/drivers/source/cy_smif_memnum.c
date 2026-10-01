@@ -1482,3 +1482,4 @@ cy_en_smif_status_t Cy_SMIF_MemNumHyperBusWrite(cy_stc_smif_mem_context_t *conte
 #endif /* CY_IP_MXSMIF */
 
 /* [] END OF FILE */
+

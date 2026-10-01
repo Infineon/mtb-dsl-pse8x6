@@ -731,7 +731,7 @@ void ptr_modify_cache_command(vg_lite_context_t *context, uint32_t offset, void 
 vg_lite_error_t modify_matrix_cache_command(vg_lite_cache_cmd_info *execute_buf, vg_lite_matrix_t *value)
 {
     vg_lite_error_t error = VG_LITE_SUCCESS;
-
+ 
     if (value == NULL)
         return VG_LITE_SUCCESS;
     else
@@ -1456,7 +1456,7 @@ static vg_lite_error_t vg_lite_convert_planar(vg_lite_buffer_t* source, vg_lite_
     default:
         break;
     }
-
+    
     return VG_LITE_SUCCESS;
 }
 #endif
@@ -3000,7 +3000,7 @@ void config_factor_parameter(vg_lite_blend_t blend, vg_factor_config_t* factor_c
         factor_config->final_equation_opcode = 0x0;
         factor_config->srcchannelmode = 0x1;
         factor_config->dstchannelmode = 0xA;
-        break;
+        break;      
     default:
         break;
     }
@@ -3619,7 +3619,7 @@ static vg_lite_error_t submit(vg_lite_context_t *context)
         else {
             /* Ensure that the command buffer contains gcregVGTargetBounds. */
             VG_LITE_RETURN_ERROR(push_state(&s_context, 0x0A13, s_context.mesh_size << 16));
-        }
+        }   
     }
 #endif
 
@@ -3901,7 +3901,7 @@ static vg_lite_error_t flush_target(void)
     #endif
     vg_lite_error_t error = VG_LITE_SUCCESS;
     vg_lite_context_t *context = GET_CONTEXT();
-
+    
     do {
         VG_LITE_BREAK_ERROR(push_state(context, 0x0A1B, 0x00000011));
         VG_LITE_BREAK_ERROR(push_stall(context, 7));
@@ -3935,10 +3935,10 @@ vg_lite_error_t set_render_target(vg_lite_buffer_t *target)
         rt_changed = 1;
     }
     /* Simply return if render target, scissor, mirror, gamma, flexa states are not changed. */
-    if (!rt_changed
-        && !s_context.scissor_dirty
-        && !s_context.mirror_dirty
-        && !s_context.gamma_dirty
+    if (!rt_changed 
+        && !s_context.scissor_dirty 
+        && !s_context.mirror_dirty 
+        && !s_context.gamma_dirty 
         && !s_context.flexa_dirty
 #if gcFEATURE_VG_MESH_FOR_FRAME
         && !s_context.mesh_dirty
@@ -4438,7 +4438,7 @@ vg_lite_error_t vg_lite_clear(vg_lite_buffer_t * target,
 #if gcFEATURE_VG_PE_CLEAR
         VG_LITE_RETURN_ERROR(push_state(&s_context, 0x0A39, 0));
         s_context.tessbuf.tess_x_y = 0;
-        if ((!rect && (point_min.x == 0 && point_min.y == 0 && (point_max.x - point_min.x) == target->width)) && !s_context.scissor_enable &&
+        if ((!rect && (point_min.x == 0 && point_min.y == 0 && (point_max.x - point_min.x) == target->width)) && !s_context.scissor_enable && 
              !s_context.scissor_set && !s_context.enable_mask && !peclear_align_check(target, point_max.y - point_min.y))
         {
             VG_LITE_RETURN_ERROR(push_state(&s_context, 0x0A00, in_premult | 0x00000004 | tile_setting | s_context.scissor_enable | stripe_mode));
@@ -5186,7 +5186,7 @@ vg_lite_error_t vg_lite_blit(vg_lite_buffer_t* target,
     /* Set initial point. */
     point_min = temp;
     point_max = temp;
-#if VG_SW_BLIT_PRECISION_OPT
+#if VG_SW_BLIT_PRECISION_OPT    
     if(enable_sw_pre_opt) {
         if (!transform_float(&top_left_point, 0.0f, 0.0f, matrix))
             return VG_LITE_INVALID_ARGUMENT;
@@ -5365,15 +5365,15 @@ vg_lite_error_t vg_lite_blit(vg_lite_buffer_t* target,
         get_format_bytes(target->format, &mul, &div, &required_align);
 
         uint32_t temp_buffer_address = target->address;
-
+        
         uint32_t temp_buffer_address1 = 0;
-        if (s_context.scissor_enable && s_context.scissor_layer->scissor_buffer)
+        if (s_context.scissor_enable && s_context.scissor_layer->scissor_buffer) 
             temp_buffer_address1 = s_context.scissor_layer->address;
-
+        
         uint32_t temp_buffer_address2 = 0;
         if (s_context.enable_mask && s_context.mask_layer)
             temp_buffer_address2 = s_context.mask_layer->address;
-
+        
         int32_t align_require = 4;
         int32_t align_require_temp = 4;
         int align_flag = 0;
@@ -5397,7 +5397,7 @@ vg_lite_error_t vg_lite_blit(vg_lite_buffer_t* target,
                         if (s_context.scissor_layer->scissor_buffer && s_context.mask_layer) {
                             buffer_scissor_address = temp_buffer_address1 + dy * s_context.scissor_layer->stride + dx / 8;
                             buffer_mask_address = temp_buffer_address2 + dy * s_context.mask_layer->stride + dx;
-
+                            
                             if (((buffer_scissor_address & (align_require_temp - 1)) == 0) && ((buffer_mask_address & (align_require_temp - 1)) == 0)) {
                                 align_flag = 1;
                                 break;
@@ -5406,7 +5406,7 @@ vg_lite_error_t vg_lite_blit(vg_lite_buffer_t* target,
                     }
                     else if (s_context.scissor_enable && s_context.scissor_layer->scissor_buffer) { //then check scissor layer
                         buffer_scissor_address = temp_buffer_address1 + dy * s_context.scissor_layer->stride + dx /8;
-
+                        
                         if ((buffer_scissor_address & (align_require_temp - 1)) == 0) {
                             align_flag = 1;
                             break;
@@ -5439,7 +5439,7 @@ vg_lite_error_t vg_lite_blit(vg_lite_buffer_t* target,
             if (s_context.enable_mask)
                 buffer_mask_address = temp_buffer_address2;
         }
-
+            
         if (s_context.scissor_enable && s_context.scissor_layer->scissor_buffer) {
             VG_LITE_RETURN_ERROR(push_state(&s_context, 0x0A16, buffer_scissor_address));
             VG_LITE_RETURN_ERROR(push_state(&s_context, 0x0A17, s_context.scissor_layer->stride));
@@ -5780,7 +5780,7 @@ vg_lite_error_t vg_lite_blit(vg_lite_buffer_t* target,
         }
 
         memcpy(matrix, &temp_matrix, sizeof(vg_lite_matrix_t));
-    }
+    }        
 #endif /* VG_SW_BLIT_PRECISION_OPT */
 
 #if (!gcFEATURE_VG_24BIT_PLANAR && gcFEATURE_VG_24BIT_PLANAR_SW)
@@ -6368,7 +6368,7 @@ vg_lite_error_t vg_lite_blit_rect(vg_lite_buffer_t* target,
                         align_flag = 1;
                         break;
                     }
-                }
+                }                    
             }
             if (align_flag)
                 break;
@@ -6676,12 +6676,12 @@ vg_lite_error_t vg_lite_blit_rect(vg_lite_buffer_t* target,
     VG_LITE_RETURN_ERROR(push_state(&s_context, 0x0A34, 0));
 
     VG_LITE_RETURN_ERROR(push_state(&s_context, 0x0A2D, rect_x | (rect_y << 16)));
-
+    
 #if gcFEATURE_VG_BOUNDARY_FILTER_BYPASS && gcFEATURE_VG_16PIXELS_ALIGNED
     if (rect_x == 0 && rect_y == 0) {
         VG_LITE_RETURN_ERROR(push_state(&s_context, 0x0A2F, ((rect_w + 15) & ~15) | (rect_h << 16)));
     }else
-#endif
+#endif  
     {
         VG_LITE_RETURN_ERROR(push_state(&s_context, 0x0A2F, rect_w | (rect_h << 16)));
     }
@@ -6984,7 +6984,7 @@ vg_lite_error_t vg_lite_close(void)
         unmap.logical = s_context.tessbuf.logical_addr;
         VG_LITE_RETURN_ERROR(vg_lite_kernel(VG_LITE_UNMAP_MEMORY, &unmap));
     }
-
+    
     if (s_context.fb_command_buffer_start)
     {
         vg_lite_cache_cmd_info* buf_start = s_context.fb_command_buffer_start;
@@ -7307,7 +7307,7 @@ static  vg_lite_error_t _map_yuv_planar(vg_lite_buffer_t* buffer, vg_lite_map_fl
     YV16 and NV16 are YUV422 format.
     YV24 is YUV444 format.
     */
-    if (((buffer->width % 8) != 0) || ((buffer->height % 8) != 0) || ((buffer->stride % 64) != 0))
+    if (((buffer->width % 8) != 0) || ((buffer->height % 8) != 0) || ((buffer->stride % 64) != 0)) 
         return VG_LITE_INVALID_ARGUMENT;
     buffer->stride = VG_LITE_ALIGN(buffer->width, 64);
     switch (buffer->format) {
@@ -7423,7 +7423,7 @@ static  vg_lite_error_t _map_yuv_planar(vg_lite_buffer_t* buffer, vg_lite_map_fl
     }
 
     return error;
-
+   
 }
 
 vg_lite_error_t vg_lite_allocate(vg_lite_buffer_t * buffer)
@@ -8095,7 +8095,7 @@ vg_lite_error_t vg_lite_finish()
 #if !gcFEATURE_VG_MESH_FOR_FRAME
     /* Flush is moved from each draw to here. */
     VG_LITE_RETURN_ERROR(push_state(&s_context, 0x0A00, 0x00000001));
-#endif
+#endif 
 
     VG_LITE_RETURN_ERROR(flush_target());
 
@@ -9266,7 +9266,7 @@ vg_lite_error_t vg_lite_get_parameter(vg_lite_param_type_t type,
     case VG_LITE_GPU_IDLE_STATE:
         if (count != 1)
             return VG_LITE_INVALID_ARGUMENT;
-
+        
         if(CMDBUF_OFFSET(s_context) > ((CMDBUF_SIZE(s_context)) >> 1)){
             error = vg_lite_flush();
             if (error != VG_LITE_SUCCESS) {
@@ -9296,7 +9296,7 @@ vg_lite_error_t vg_lite_get_parameter(vg_lite_param_type_t type,
 
     case VG_LITE_SRC_BUF_ALIGNED_CHECK:
         buf = ((vg_lite_buffer_t*)params);
-#if gcFEATURE_VG_16PIXELS_ALIGNED
+#if gcFEATURE_VG_16PIXELS_ALIGNED       
         if (_check_source_aligned(buf->format, buf->stride))
             return VG_LITE_NOT_ALIGNED;
 #endif
@@ -9319,7 +9319,7 @@ vg_lite_error_t vg_lite_get_parameter(vg_lite_param_type_t type,
             printf("Not aligned for peclear.\n");
             return VG_LITE_NOT_ALIGNED;
         }
-
+            
         break;
 
     default:
@@ -9852,7 +9852,7 @@ vg_lite_error_t vg_lite_cache_command(vg_lite_cmdcache_operation_t operation, in
 
         current_buf->fb_command_offset_start = s_context.fb_command_offset;
         current_buf->next = NULL;
-
+        
         *buf_index = s_context.fb_command_buffer_index;
 
         break;
@@ -9880,11 +9880,11 @@ vg_lite_error_t vg_lite_cache_command(vg_lite_cmdcache_operation_t operation, in
             vg_lite_os_free(buf_start);
             buf_start = buf_next;
         }
-
+        
         s_context.fb_command_buffer_start = NULL;
 
         break;
-    }
+    }                
 
     case VG_LITE_CMDCACHE_EXECUTE:
     {

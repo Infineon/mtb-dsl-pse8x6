@@ -296,14 +296,14 @@ typedef enum
  *****************************************************************************
  ** \brief  Utility structure read/write raw bits of IEEE754 float values
  **
- ** Float values are assumed to be IEEE754 single precision 32-bit format.
+ ** Float values are assumed to be IEEE754 single precision 32-bit format.  
   ** This union is used to access the raw bits of the float value for programming
  *****************************************************************************/
-
-typedef union cy_nnlite_float_bits_u
-{
-  float fval;
-  uint32_t rawbits;
+ 
+typedef union cy_nnlite_float_bits_u 
+{ 
+  float fval; 
+  uint32_t rawbits; 
 } cy_nnlite_float_bits_t;
 
 /**

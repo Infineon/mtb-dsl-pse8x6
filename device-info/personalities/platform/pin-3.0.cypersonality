@@ -196,7 +196,7 @@
     <Variable id='smifVersion' value='`${hasSmifConn &amp;&amp; hasExposedMember(smif, "smif_ip_version")  ? getExposedMember(smif, "smif_ip_version") : 6}`' />
     <Variable id='smifCore' value='`${ hasSmifConn ? ((smifVersion == 5) ? getInstFromLocation(findConnectedBlock("aux[0]", "smif.core"), "core") : getInstFromLocation(findConnectedBlock("aux[0]", "smif.core"), "smif")) : ""}`' />
     <Variable id='smifPortString' value='`${hasSmifConn ? ((smifVersion == 5) ? "(GPIO_PRT_Type*)SMIF0_CORE" . smifCore . "_SMIF_GPIO_SMIF_PRT0" : (smifVersion >= 7) ? "(GPIO_PRT_Type*)SMIF" . smifCore . "_SMIF_GPIO_SMIF_PRT0" : "(GPIO_PRT_Type*)SMIF" . smifCore . "_CORE_SMIF_GPIO_SMIF_PRT0") : ""}`' />
-    <Variable id='smifMmioSuffix' value='`${hasSmifConn ? ((smifVersion >= 7) ? smifCore : (smifCore eq "0") ? "0" : "0" . smifCore) : ""}`' />
+    <Variable id='smifMmioSuffix' value='`${hasSmifConn ? ((smifVersion >= 7) ? smifCore : (smifCore eq "0") ? "0" : "0" . smifCore) : ""}`' /> 
   </Variables>
 
   <DRCs>
