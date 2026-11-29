@@ -50,10 +50,7 @@ The make build recipe and scripts used to compile and program applications for t
 ## Hardware Requirements
 
 Any supported PSOC™ Edge evaluation kit, for example:
-* KIT_PSE84_EVAL_EPC2 - PSOC™ Edge E84 Evaluation Kit (EPC2 variant)
-* KIT_PSE84_EVAL_EPC4 - PSOC™ Edge E84 Evaluation Kit (EPC4 variant)
-* KIT_PSE84_AI - PSOC™ Edge E84 AI Kit
-* KIT_PSE84_HMI - PSOC™ Edge E84 HMI Kit
+* KIT_PSE846_EVAL_EPC2 - The PSOC™ Edge E84 Evaluation Kit (EPC2 variant)
 
 Refer to the kit user guide for power supply, debug probe (KitProg3/MiniProg4), and pin-connection requirements. See [PSOC™ Edge Development Kits](https://documentation.infineon.com/psocedge/docs/hgn1762692110909) for the full list of supported boards.
 
@@ -65,7 +62,7 @@ Refer to the kit user guide for power supply, debug probe (KitProg3/MiniProg4), 
 | GCC Compiler | 14.2.1 |
 | IAR Compiler | 9.70 |
 | ARM Compiler 6 | 6.22 |
-| LLVM_ARM Compiler | 19.1.5 |
+| LLVM_ARM Compiler | 22.1.0 |
 
 Development is supported in any IDE supported by ModusToolbox™ (for example, VS Code for ModusToolbox™ or Eclipse for ModusToolbox™), as well as from the command line. The DSL and all of its dependencies (`cmsis`, `device-db`, `core-make`, `async-transfer`, `mtb-srf`) are added automatically when a project is created; they are not added manually.
 
