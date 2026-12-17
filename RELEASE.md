@@ -1,9 +1,16 @@
-# ModusToolbox™ PSE8x6 Device Support Library 1.3.0
+# ModusToolbox™ PSE8x6 Device Support Library 1.4.0
 ## What's Included?
 
 Refer to the [README.md](./README.md) for a complete description of the ModusToolbox™ PSE8x6 Device Support Library.
 
 ## Change log
+### v1.4.0
+#### Driver updates
+* Added support for RRAM online repair (OLR) during NVM write operations.
+* Fixed SMIF dummy-cycle calculation to account for SFDP mode clocks.
+#### Personality updates
+* Fixed Autoset Conversion Rate in the SAR ADC personalities.
+
 ### v1.3.0
 #### Personality updates
 * Added an informational message to the power personality stating that `CLK_LF` must be enabled to reduce power consumption in Deep Sleep mode.
@@ -73,7 +80,7 @@ Refer to the [README.md](./README.md) for a complete description of the ModusToo
 
 ## Supported Software and Tools
 
-This version of the ModusToolbox™ PSE8x6 Device Support Library 1.2.0 was validated for the compatibility with the following Software and Tools:
+This version of the ModusToolbox™ PSE8x6 Device Support Library 1.4.0 was validated for the compatibility with the following Software and Tools:
 
 | Software and Tools                                                            | Version      |
 | :---                                                                          | :----        |
